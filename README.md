@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## AIXAU Web (Next.js + Sanity Studio)
+
+Corporate website + blog for **AIXAU**, built with **Next.js** and **Sanity**. The CMS admin (Sanity Studio) is embedded at **`/studio`**.
 
 ## Getting Started
 
-First, run the development server:
+### 1) Set environment variables
+
+Create a file named `.env.local` inside the project and add:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+NEXT_PUBLIC_SANITY_PROJECT_ID=yourProjectId
+NEXT_PUBLIC_SANITY_DATASET=production
+NEXT_PUBLIC_SANITY_API_VERSION=2025-01-01
+
+# Required only for seeding initial content (write access):
+SANITY_WRITE_TOKEN=yourWriteToken
+
+# Used by sitemap/robots in production:
+NEXT_PUBLIC_SITE_URL=https://yourdomain.com
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2) Install & run
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open `http://localhost:3000` for the site and `http://localhost:3000/studio` for the CMS.
 
-## Learn More
+### 3) Create your Sanity project
 
-To learn more about Next.js, take a look at the following resources:
+In Sanity, create a project and dataset named `production`, then set:
+- **CORS origins**: add your local dev URL and production domain (e.g. `http://localhost:3000`, `https://yourdomain.com`)
+- **API tokens**: create a token with write access (only needed for `npm run seed`)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 4) Seed initial content (optional)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run seed
+```
 
-## Deploy on Vercel
+This creates default pages (About/Products/Research/Contact) and product stubs.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy (Vercel)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Import the repo in Vercel.
+2. Set the environment variables from `.env.local` (no quotes).
+3. Add your domain and set DNS as Vercel instructs.
+4. Ensure Sanity CORS includes the Vercel domain.
+
+### Sanity Studio URL
+- **Production**: `https://yourdomain.com/studio`
+- **Local**: `http://localhost:3000/studio`
+
