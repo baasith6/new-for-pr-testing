@@ -2,14 +2,17 @@ import { Container } from "@/components/Container";
 import { sanityFetch } from "@/lib/sanityFetch";
 import { jobsQuery, pageBySlugQuery } from "@/sanity/queries";
 import { PortableText } from "@/components/PortableText";
+import { CareersList } from "@/components/CareersList";
 
 type Job = {
   _id: string;
   title: string;
+  slug?: string;
   location?: string;
   type?: string;
   level?: string;
   summary?: string;
+  body?: unknown;
   applyUrl?: string;
   applyEmail?: string;
 };
@@ -100,56 +103,7 @@ export default async function CareersPage() {
 
       <section className="mt-12">
         <h2 className="text-xl font-semibold tracking-tight">Open roles</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {jobs.map((j) => (
-            <div key={j._id} className="rounded-2xl border border-border/70 bg-card p-6">
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="text-base font-semibold tracking-tight">{j.title}</h3>
-              </div>
-              <div className="mt-3 flex flex-wrap gap-2 text-xs text-muted-foreground">
-                {j.location ? (
-                  <span className="rounded-full border border-border/70 bg-background px-3 py-1">
-                    {j.location}
-                  </span>
-                ) : null}
-                {j.type ? (
-                  <span className="rounded-full border border-border/70 bg-background px-3 py-1">
-                    {j.type}
-                  </span>
-                ) : null}
-                {j.level ? (
-                  <span className="rounded-full border border-border/70 bg-background px-3 py-1">
-                    {j.level}
-                  </span>
-                ) : null}
-              </div>
-              {j.summary ? (
-                <p className="mt-4 text-sm leading-6 text-muted-foreground">{j.summary}</p>
-              ) : null}
-              <div className="mt-6">
-                {j.applyUrl ? (
-                  <a
-                    href={j.applyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-foreground underline underline-offset-4"
-                  >
-                    Apply
-                  </a>
-                ) : (
-                  <a
-                    href={`mailto:${j.applyEmail || "careers@aixau.com"}?subject=AIXAU%20Application%20-%20${encodeURIComponent(
-                      j.title
-                    )}`}
-                    className="text-sm text-foreground underline underline-offset-4"
-                  >
-                    Apply via email
-                  </a>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
+        <CareersList jobs={jobs} />
       </section>
     </Container>
   );

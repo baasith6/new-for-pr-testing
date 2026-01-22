@@ -4,7 +4,6 @@ export const postType = defineType({
   name: "post",
   title: "Blog Post",
   type: "document",
-  icon: () => "📝",
   fields: [
     defineField({
       name: "title",

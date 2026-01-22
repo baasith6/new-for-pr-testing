@@ -73,7 +73,7 @@ function getRecommendation(industry: string, goal: string): Recommendation {
   };
 }
 
-export function UseCaseConfigurator() {
+export function UseCaseConfigurator({ compact = false }: { compact?: boolean }) {
   const [industry, setIndustry] = useState<(typeof INDUSTRIES)[number]>(INDUSTRIES[0]);
   const [goal, setGoal] = useState<(typeof GOALS)[number]>(GOALS[0]);
 
@@ -110,7 +110,7 @@ export function UseCaseConfigurator() {
         </div>
       </div>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className={`mt-6 grid gap-4 ${compact ? "" : "sm:grid-cols-2"}`}>
         <label className="space-y-2 text-sm">
           <div className="text-xs tracking-wide text-muted-foreground">Industry</div>
           <select
@@ -142,7 +142,7 @@ export function UseCaseConfigurator() {
         </label>
       </div>
 
-      <div className="mt-6 rounded-2xl border border-border/70 bg-background p-5">
+        <div className={`mt-6 rounded-2xl border border-border/70 bg-background p-5 ${compact ? "" : ""}`}>
         <div className="text-xs tracking-wide text-muted-foreground">Recommendation</div>
         <div className="mt-2 text-base font-semibold">{rec.title}</div>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">{rec.note}</p>

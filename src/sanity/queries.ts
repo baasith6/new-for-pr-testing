@@ -71,6 +71,19 @@ export const jobsQuery = groq`*[_type == "job" && active != false]|order(order a
   type,
   level,
   summary,
+  body,
+  applyUrl,
+  applyEmail
+}`;
+
+export const jobBySlugQuery = groq`*[_type == "job" && slug.current == $slug][0]{
+  title,
+  "slug": slug.current,
+  location,
+  type,
+  level,
+  summary,
+  body,
   applyUrl,
   applyEmail
 }`;

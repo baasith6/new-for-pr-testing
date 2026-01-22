@@ -5,6 +5,11 @@ import { formatDate } from "@/lib/format";
 import { sanityFetch } from "@/lib/sanityFetch";
 import { productsQuery, postsQuery } from "@/sanity/queries";
 import { urlFor } from "@/sanity/lib/image";
+import { SystemDiagram } from "@/components/SystemDiagram";
+import { HowWeBuild } from "@/components/HowWeBuild";
+import { ProcessDiagram } from "@/components/ProcessDiagram";
+import { UseCaseConfigurator } from "@/components/UseCaseConfigurator";
+import { HomeSectionNav } from "@/components/HomeSectionNav";
 
 type Product = {
   _id: string;
@@ -75,11 +80,13 @@ export default async function Home() {
 
   return (
     <>
-      <section className="relative overflow-hidden">
+      <section id="overview" className="relative overflow-hidden scroll-mt-28">
         <div className="pointer-events-none absolute inset-0 opacity-60">
           <div className="absolute -left-40 top-20 h-80 w-80 rounded-full bg-accent/10 blur-3xl" />
           <div className="absolute -right-40 top-10 h-80 w-80 rounded-full bg-accent-2/10 blur-3xl" />
         </div>
+
+        <div className="absolute inset-0 aixau-grid-bg opacity-50" />
 
         <Container className="relative py-20 sm:py-28">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
@@ -100,43 +107,21 @@ export default async function Home() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link
                   href="/platforms"
-                  className="inline-flex h-11 items-center justify-center rounded-full bg-foreground px-5 text-sm font-medium text-background transition-colors hover:opacity-90"
+                  className="inline-flex h-11 items-center justify-center rounded-full bg-gradient-to-r from-accent/20 to-accent-2/20 px-6 text-sm font-medium text-foreground ring-1 ring-accent/30 transition-all hover:from-accent/30 hover:to-accent-2/30 hover:ring-accent/50"
                 >
-                  Explore platforms
+                  Start a pilot conversation
                 </Link>
                 <Link
                   href="/investors"
                   className="inline-flex h-11 items-center justify-center rounded-full border border-border/70 bg-card px-5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
                 >
-                  Investor overview
-                </Link>
-                <Link
-                  href="/careers"
-                  className="inline-flex h-11 items-center justify-center rounded-full border border-border/70 bg-card px-5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
-                >
-                  Careers
+                  Review our roadmap
                 </Link>
               </div>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-border/70 bg-card p-6">
-                <div className="text-xs tracking-wide text-muted-foreground">What we optimize for</div>
-                <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
-                  {trustPoints.map((p) => (
-                    <li key={p} className="flex gap-3">
-                      <span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent/60" />
-                      <span>{p}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-6 flex items-center justify-between rounded-xl border border-border/70 bg-background px-4 py-3 text-xs text-muted-foreground">
-                  <span>Partnerships · Pilots · Research</span>
-                  <Link className="text-foreground underline underline-offset-4" href="/contact">
-                    Contact
-                  </Link>
-                </div>
-              </div>
+              <SystemDiagram />
             </div>
           </div>
 
@@ -154,7 +139,11 @@ export default async function Home() {
         </Container>
       </section>
 
-      <section className="border-y border-border/60 bg-background">
+      <HomeSectionNav />
+
+      <HowWeBuild />
+
+      <section id="highlights" className="border-y border-border/60 bg-background scroll-mt-28">
         <Container className="py-12">
           <div className="grid gap-4 md:grid-cols-3">
             <div className="rounded-2xl border border-border/70 bg-card p-6">
@@ -202,7 +191,7 @@ export default async function Home() {
         </Container>
       </section>
 
-      <section>
+      <section id="platforms" className="scroll-mt-28">
         <Container className="py-14 sm:py-18">
           <header className="max-w-3xl">
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Platforms</h2>
@@ -242,7 +231,7 @@ export default async function Home() {
         </Container>
       </section>
 
-      <section className="border-y border-border/60 bg-background">
+      <section id="usecases" className="border-y border-border/60 bg-background scroll-mt-28">
         <Container className="py-14 sm:py-18">
           <header className="max-w-3xl">
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Use cases</h2>
@@ -260,10 +249,14 @@ export default async function Home() {
               </div>
             ))}
           </div>
+
+          <UseCaseConfigurator compact />
         </Container>
       </section>
 
-      <section>
+      <ProcessDiagram />
+
+      <section id="research" className="scroll-mt-28">
         <Container className="py-14 sm:py-18">
           <div className="grid gap-4 lg:grid-cols-3">
             <div className="rounded-2xl border border-border/70 bg-card p-6 lg:col-span-2">
@@ -278,7 +271,7 @@ export default async function Home() {
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href="/research"
-                  className="inline-flex h-11 items-center justify-center rounded-full bg-foreground px-5 text-sm font-medium text-background transition-colors hover:opacity-90"
+                  className="inline-flex h-11 items-center justify-center rounded-full bg-gradient-to-r from-accent/20 to-accent-2/20 px-5 text-sm font-medium text-foreground ring-1 ring-accent/30 transition-all hover:from-accent/30 hover:to-accent-2/30 hover:ring-accent/50"
                 >
                   Research & innovation
                 </Link>
@@ -307,7 +300,7 @@ export default async function Home() {
         </Container>
       </section>
 
-      <section className="border-y border-border/60 bg-background">
+      <section id="updates" className="border-y border-border/60 bg-background scroll-mt-28">
         <Container className="py-14 sm:py-18">
           <header className="max-w-3xl">
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Latest updates</h2>

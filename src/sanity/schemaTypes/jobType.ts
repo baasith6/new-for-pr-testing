@@ -4,7 +4,6 @@ export const jobType = defineType({
   name: "job",
   title: "Job",
   type: "document",
-  icon: () => "💼",
   fields: [
     defineField({
       name: "title",

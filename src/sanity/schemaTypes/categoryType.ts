@@ -4,7 +4,6 @@ export const categoryType = defineType({
   name: "category",
   title: "Category",
   type: "document",
-  icon: () => "🏷️",
   fields: [
     defineField({
       name: "title",
