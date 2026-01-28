@@ -52,6 +52,15 @@ export const productType = defineType({
       rows: 3,
     }),
     defineField({
+      name: "image",
+      title: "Image",
+      type: "image",
+      options: {
+        hotspot: true,
+      },
+      description: "Platform/product image for display on homepage and product pages.",
+    }),
+    defineField({
       name: "highlights",
       title: "Highlights",
       type: "array",
