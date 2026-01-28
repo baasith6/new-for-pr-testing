@@ -27,6 +27,7 @@ export const productsQuery = groq`*[_type == "product"]|order(name asc){
   pilotReady,
   domains,
   shortDescription,
+  image,
   highlights
 }`;
 

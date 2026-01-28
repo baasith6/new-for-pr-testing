@@ -14,6 +14,7 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import { StickyPlatformShowcase } from "@/components/StickyPlatformShowcase";
 import { HeroStorytelling } from "@/components/HeroStorytelling";
 import { Card3D } from "@/components/Card3D";
+import { Sparkles, TrendingUp, Users, Cpu, Zap, Network, Radio, FlaskConical, Microscope } from "lucide-react";
 
 type Product = {
   _id: string;
@@ -21,6 +22,7 @@ type Product = {
   slug: string;
   comingSoon?: boolean;
   shortDescription?: string;
+  image?: unknown;
 };
 
 type Post = {
@@ -45,26 +47,38 @@ const useCases = [
   {
     title: "AI Decision Support",
     desc: "High-signal insights and agentic workflows for complex operations.",
+    icon: Cpu,
+    gradient: "from-accent/20 to-accent-2/20",
   },
   {
     title: "Autonomous Automation",
     desc: "Reliable orchestration for repeatable processes and intelligent control loops.",
+    icon: Zap,
+    gradient: "from-accent-2/20 to-accent/20",
   },
   {
     title: "Robotics Operations",
     desc: "From prototypes to deployable autonomy with safety and monitoring built in.",
+    icon: Radio,
+    gradient: "from-accent/20 to-accent-2/20",
   },
   {
     title: "Connected Assets (IoT)",
     desc: "Edge + cloud telemetry for real-time visibility, alerts, and optimization.",
+    icon: Network,
+    gradient: "from-accent-2/20 to-accent/20",
   },
   {
     title: "Identity & Interaction (NFC)",
     desc: "Secure tap-to-identify experiences for access, devices, and product journeys.",
+    icon: Sparkles,
+    gradient: "from-accent/20 to-accent-2/20",
   },
   {
     title: "Applied Research",
     desc: "Turning emerging capabilities into production-grade systems and platforms.",
+    icon: FlaskConical,
+    gradient: "from-accent-2/20 to-accent/20",
   },
 ];
 
@@ -102,7 +116,11 @@ export default async function Home() {
                     <div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-accent/10 blur-2xl" />
                     <div className="absolute -right-10 -bottom-10 h-40 w-40 rounded-full bg-accent-2/10 blur-2xl" />
                   </div>
+                  <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-accent-2/5 opacity-50" />
                   <div className="relative">
+                    <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-accent/20 to-accent-2/20">
+                      <Sparkles className="h-6 w-6 text-accent" />
+                    </div>
                     <div className="text-xs tracking-wide text-muted-foreground">Platforms</div>
                 <h2 className="mt-2 text-lg font-semibold tracking-tight">A product family under one roof</h2>
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">
@@ -127,7 +145,11 @@ export default async function Home() {
                     <div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-accent/10 blur-2xl" />
                     <div className="absolute -right-10 -bottom-10 h-40 w-40 rounded-full bg-accent-2/10 blur-2xl" />
                   </div>
+                  <div className="absolute inset-0 bg-gradient-to-br from-accent-2/5 via-transparent to-accent/5 opacity-50" />
                   <div className="relative">
+                    <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-accent-2/20 to-accent/20">
+                      <TrendingUp className="h-6 w-6 text-accent-2" />
+                    </div>
                     <div className="text-xs tracking-wide text-muted-foreground">Investors</div>
                 <h2 className="mt-2 text-lg font-semibold tracking-tight">Long-term, defensible roadmap</h2>
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">
@@ -152,11 +174,15 @@ export default async function Home() {
                     <div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-accent/10 blur-2xl" />
                     <div className="absolute -right-10 -bottom-10 h-40 w-40 rounded-full bg-accent-2/10 blur-2xl" />
                   </div>
+                  <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-accent-2/5 opacity-50" />
                   <div className="relative">
+                    <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-accent/20 to-accent-2/20">
+                      <Users className="h-6 w-6 text-accent" />
+                    </div>
                     <div className="text-xs tracking-wide text-muted-foreground">Careers</div>
                 <h2 className="mt-2 text-lg font-semibold tracking-tight">Build the future with us</h2>
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                  We’re assembling a small, high-agency team of engineers and researchers to ship
+                  We're assembling a small, high-agency team of engineers and researchers to ship
                   production-grade autonomy.
                 </p>
                 <div className="mt-5">
@@ -191,23 +217,30 @@ export default async function Home() {
           </ScrollReveal>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {useCases.map((c) => (
-              <div key={c.title} className="[perspective:1000px]">
-                <Card3D intensity={10} className="h-full">
-                  <div className="group relative h-full overflow-hidden rounded-2xl border border-border/70 bg-card p-6 transition-all hover:border-accent/30 aixau-shadow-premium hover:aixau-shadow-premium-hover aixau-rim-light aixau-ambient-glow">
-                <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100">
-                  <div className="absolute -inset-[1px] rounded-2xl bg-gradient-to-r from-accent/20 via-accent-2/20 to-accent/20 blur-sm" />
-                  <div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-accent/10 blur-2xl" />
-                  <div className="absolute -right-10 -bottom-10 h-40 w-40 rounded-full bg-accent-2/10 blur-2xl" />
-                </div>
-                    <div className="relative">
-                      <h3 className="text-base font-semibold tracking-tight">{c.title}</h3>
-                      <p className="mt-3 text-sm leading-6 text-muted-foreground">{c.desc}</p>
-                    </div>
+            {useCases.map((c) => {
+              const Icon = c.icon;
+              return (
+                <div key={c.title} className="[perspective:1000px]">
+                  <Card3D intensity={10} className="h-full">
+                    <div className="group relative h-full overflow-hidden rounded-2xl border border-border/70 bg-card p-6 transition-all hover:border-accent/30 aixau-shadow-premium hover:aixau-shadow-premium-hover aixau-rim-light aixau-ambient-glow">
+                  <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100">
+                    <div className="absolute -inset-[1px] rounded-2xl bg-gradient-to-r from-accent/20 via-accent-2/20 to-accent/20 blur-sm" />
+                    <div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-accent/10 blur-2xl" />
+                    <div className="absolute -right-10 -bottom-10 h-40 w-40 rounded-full bg-accent-2/10 blur-2xl" />
                   </div>
-                </Card3D>
-              </div>
-            ))}
+                  <div className={`absolute inset-0 bg-gradient-to-br ${c.gradient} opacity-30`} />
+                      <div className="relative">
+                        <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-accent/20 to-accent-2/20">
+                          <Icon className="h-5 w-5 text-accent" />
+                        </div>
+                        <h3 className="text-base font-semibold tracking-tight">{c.title}</h3>
+                        <p className="mt-3 text-sm leading-6 text-muted-foreground">{c.desc}</p>
+                      </div>
+                    </div>
+                  </Card3D>
+                </div>
+              );
+            })}
           </div>
 
           <UseCaseConfigurator compact />
@@ -227,7 +260,11 @@ export default async function Home() {
                     <div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-accent/10 blur-2xl" />
                     <div className="absolute -right-10 -bottom-10 h-40 w-40 rounded-full bg-accent-2/10 blur-2xl" />
                   </div>
+                  <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-accent-2/5 opacity-50" />
                   <div className="relative">
+                    <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-accent/20 to-accent-2/20">
+                      <Microscope className="h-7 w-7 text-accent" />
+                    </div>
                 <div className="text-xs tracking-wide text-muted-foreground">Research & roadmap</div>
                 <h2 className="mt-2 bg-gradient-to-b from-foreground to-accent/80 bg-clip-text text-2xl font-semibold tracking-tight text-transparent sm:text-3xl">
                   Turning research into deployable systems
