@@ -46,6 +46,50 @@ body {
   border-color: var(--border);
 }
 
+/* Accessibility: Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Skip to main content link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--accent);
+  color: var(--background);
+  padding: 8px 16px;
+  text-decoration: none;
+  z-index: 100;
+  border-radius: 0 0 4px 0;
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  /* Disable perspective on mobile for better performance */
+  [style*="perspective"] {
+    perspective: none !important;
+  }
+  
+  /* Better touch targets */
+  button, a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
 /* Premium background utility (used sparingly) */
 .aixau-grid-bg {
   background-image:
@@ -56,4 +100,72 @@ body {
     linear-gradient(90deg, rgba(231, 238, 252, 0.06) 1px, transparent 1px);
   background-size: auto, auto, auto, 48px 48px, 48px 48px;
   background-position: center, center, center, center, center;
+}
+
+/* Advanced lighting effects */
+.aixau-rim-light {
+  position: relative;
+}
+
+.aixau-rim-light::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(
+    135deg,
+    rgba(110, 243, 255, 0.3),
+    rgba(138, 91, 255, 0.3),
+    rgba(110, 243, 255, 0.3)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.aixau-rim-light:hover::before {
+  opacity: 1;
+}
+
+.aixau-ambient-glow {
+  position: relative;
+}
+
+.aixau-ambient-glow::after {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(
+    circle at center,
+    rgba(110, 243, 255, 0.15),
+    rgba(138, 91, 255, 0.1),
+    transparent 70%
+  );
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.aixau-ambient-glow:hover::after {
+  opacity: 1;
+}
+
+/* Cinematic shadow system */
+.aixau-shadow-premium {
+  box-shadow:
+    0 0 20px rgba(110, 243, 255, 0.1),
+    0 0 40px rgba(138, 91, 255, 0.05),
+    0 10px 30px -15px rgba(0, 0, 0, 0.5);
+}
+
+.aixau-shadow-premium-hover {
+  box-shadow:
+    0 0 30px rgba(110, 243, 255, 0.2),
+    0 0 60px rgba(138, 91, 255, 0.1),
+    0 20px 50px -20px rgba(0, 0, 0, 0.6);
 }

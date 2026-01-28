@@ -44,6 +44,7 @@ export default async function BlogIndexPage() {
                     alt={p.title}
                     width={1200}
                     height={630}
+                    loading="lazy"
                     className="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                   />
                 </div>

@@ -17,7 +17,7 @@ export function ProcessDiagram() {
     <section className="border-y border-border/60 bg-background">
       <div className="mx-auto max-w-7xl px-6 py-16 sm:px-8">
         <div className="mb-12 text-center">
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+          <h2 className="bg-gradient-to-b from-foreground to-accent/80 bg-clip-text text-2xl font-semibold tracking-tight text-transparent sm:text-3xl">
             From research to deployment
           </h2>
           <p className="mt-3 text-sm text-muted-foreground">

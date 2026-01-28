@@ -10,6 +10,10 @@ import { HowWeBuild } from "@/components/HowWeBuild";
 import { ProcessDiagram } from "@/components/ProcessDiagram";
 import { UseCaseConfigurator } from "@/components/UseCaseConfigurator";
 import { HomeSectionNav } from "@/components/HomeSectionNav";
+import { ScrollReveal } from "@/components/ScrollReveal";
+import { StickyPlatformShowcase } from "@/components/StickyPlatformShowcase";
+import { HeroStorytelling } from "@/components/HeroStorytelling";
+import { Card3D } from "@/components/Card3D";
 
 type Product = {
   _id: string;
@@ -80,64 +84,8 @@ export default async function Home() {
 
   return (
     <>
-      <section id="overview" className="relative overflow-hidden scroll-mt-28">
-        <div className="pointer-events-none absolute inset-0 opacity-60">
-          <div className="absolute -left-40 top-20 h-80 w-80 rounded-full bg-accent/10 blur-3xl" />
-          <div className="absolute -right-40 top-10 h-80 w-80 rounded-full bg-accent-2/10 blur-3xl" />
-        </div>
-
-        <div className="absolute inset-0 aixau-grid-bg opacity-50" />
-
-        <Container className="relative py-20 sm:py-28">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7">
-              <p className="inline-flex items-center rounded-full border border-border/70 bg-card px-4 py-2 text-xs tracking-wide text-muted-foreground">
-                AIXAU · AI · Automation · Robotics · IoT · NFC
-              </p>
-
-              <h1 className="mt-6 text-balance text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
-                Building Intelligent Autonomous Systems for the Future
-              </h1>
-
-              <p className="mt-6 text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
-                AIXAU is the parent company for a new generation of platforms—designed for
-                reliability, scalability, and ethical deployment across industries.
-              </p>
-
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Link
-                  href="/platforms"
-                  className="inline-flex h-11 items-center justify-center rounded-full bg-gradient-to-r from-accent/20 to-accent-2/20 px-6 text-sm font-medium text-foreground ring-1 ring-accent/30 transition-all hover:from-accent/30 hover:to-accent-2/30 hover:ring-accent/50"
-                >
-                  Start a pilot conversation
-                </Link>
-                <Link
-                  href="/investors"
-                  className="inline-flex h-11 items-center justify-center rounded-full border border-border/70 bg-card px-5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
-                >
-                  Review our roadmap
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <SystemDiagram />
-            </div>
-          </div>
-
-          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {["AI", "Automation", "Robotics", "IoT", "NFC"].map((d) => (
-              <div
-                key={d}
-                className="rounded-2xl border border-border/70 bg-card px-4 py-5 text-sm text-muted-foreground"
-              >
-                <div className="text-xs tracking-wide">Domain</div>
-                <div className="mt-2 text-base font-medium text-foreground">{d}</div>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
+      <main id="main-content">
+        <HeroStorytelling />
 
       <HomeSectionNav />
 
@@ -146,106 +94,118 @@ export default async function Home() {
       <section id="highlights" className="border-y border-border/60 bg-background scroll-mt-28">
         <Container className="py-12">
           <div className="grid gap-4 md:grid-cols-3">
-            <div className="rounded-2xl border border-border/70 bg-card p-6">
-              <div className="text-xs tracking-wide text-muted-foreground">Platforms</div>
-              <h2 className="mt-2 text-lg font-semibold tracking-tight">A product family under one roof</h2>
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                AIXAU launches and supports focused sub-products while maintaining a consistent core
-                of security, reliability, and systems engineering.
-              </p>
-              <div className="mt-5">
-                <Link className="text-sm text-foreground underline underline-offset-4" href="/platforms">
-                  View platforms
-                </Link>
-              </div>
+            <div className="[perspective:1000px]">
+              <Card3D intensity={8} className="h-full">
+                <div className="group relative h-full overflow-hidden rounded-2xl border border-border/70 bg-card p-6 transition-all hover:border-accent/30 aixau-shadow-premium hover:aixau-shadow-premium-hover aixau-rim-light aixau-ambient-glow">
+                  <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100">
+                    <div className="absolute -inset-[1px] rounded-2xl bg-gradient-to-r from-accent/20 via-accent-2/20 to-accent/20 blur-sm" />
+                    <div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-accent/10 blur-2xl" />
+                    <div className="absolute -right-10 -bottom-10 h-40 w-40 rounded-full bg-accent-2/10 blur-2xl" />
+                  </div>
+                  <div className="relative">
+                    <div className="text-xs tracking-wide text-muted-foreground">Platforms</div>
+                <h2 className="mt-2 text-lg font-semibold tracking-tight">A product family under one roof</h2>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                  AIXAU launches and supports focused sub-products while maintaining a consistent core
+                  of security, reliability, and systems engineering.
+                </p>
+                <div className="mt-5">
+                  <Link className="text-sm text-foreground underline underline-offset-4" href="/platforms">
+                    View platforms
+                  </Link>
+                </div>
+                  </div>
+                </div>
+              </Card3D>
             </div>
 
-            <div className="rounded-2xl border border-border/70 bg-card p-6">
-              <div className="text-xs tracking-wide text-muted-foreground">Investors</div>
-              <h2 className="mt-2 text-lg font-semibold tracking-tight">Long-term, defensible roadmap</h2>
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                We build foundational capability across AI, automation, robotics, IoT, and NFC—then
-                productize into vertical solutions and repeatable deployments.
-              </p>
-              <div className="mt-5">
-                <Link className="text-sm text-foreground underline underline-offset-4" href="/investors">
-                  Investor overview
-                </Link>
-              </div>
+            <div className="[perspective:1000px]">
+              <Card3D intensity={8} className="h-full">
+                <div className="group relative h-full overflow-hidden rounded-2xl border border-border/70 bg-card p-6 transition-all hover:border-accent/30 aixau-shadow-premium hover:aixau-shadow-premium-hover aixau-rim-light aixau-ambient-glow">
+                  <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100">
+                    <div className="absolute -inset-[1px] rounded-2xl bg-gradient-to-r from-accent/20 via-accent-2/20 to-accent/20 blur-sm" />
+                    <div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-accent/10 blur-2xl" />
+                    <div className="absolute -right-10 -bottom-10 h-40 w-40 rounded-full bg-accent-2/10 blur-2xl" />
+                  </div>
+                  <div className="relative">
+                    <div className="text-xs tracking-wide text-muted-foreground">Investors</div>
+                <h2 className="mt-2 text-lg font-semibold tracking-tight">Long-term, defensible roadmap</h2>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                  We build foundational capability across AI, automation, robotics, IoT, and NFC—then
+                  productize into vertical solutions and repeatable deployments.
+                </p>
+                <div className="mt-5">
+                  <Link className="text-sm text-foreground underline underline-offset-4" href="/investors">
+                    Investor overview
+                  </Link>
+                </div>
+                  </div>
+                </div>
+              </Card3D>
             </div>
 
-            <div className="rounded-2xl border border-border/70 bg-card p-6">
-              <div className="text-xs tracking-wide text-muted-foreground">Careers</div>
-              <h2 className="mt-2 text-lg font-semibold tracking-tight">Build the future with us</h2>
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                We’re assembling a small, high-agency team of engineers and researchers to ship
-                production-grade autonomy.
-              </p>
-              <div className="mt-5">
-                <Link className="text-sm text-foreground underline underline-offset-4" href="/careers">
-                  View careers
-                </Link>
-              </div>
+            <div className="[perspective:1000px]">
+              <Card3D intensity={8} className="h-full">
+                <div className="group relative h-full overflow-hidden rounded-2xl border border-border/70 bg-card p-6 transition-all hover:border-accent/30 aixau-shadow-premium hover:aixau-shadow-premium-hover aixau-rim-light aixau-ambient-glow">
+                  <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100">
+                    <div className="absolute -inset-[1px] rounded-2xl bg-gradient-to-r from-accent/20 via-accent-2/20 to-accent/20 blur-sm" />
+                    <div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-accent/10 blur-2xl" />
+                    <div className="absolute -right-10 -bottom-10 h-40 w-40 rounded-full bg-accent-2/10 blur-2xl" />
+                  </div>
+                  <div className="relative">
+                    <div className="text-xs tracking-wide text-muted-foreground">Careers</div>
+                <h2 className="mt-2 text-lg font-semibold tracking-tight">Build the future with us</h2>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                  We’re assembling a small, high-agency team of engineers and researchers to ship
+                  production-grade autonomy.
+                </p>
+                <div className="mt-5">
+                  <Link className="text-sm text-foreground underline underline-offset-4" href="/careers">
+                    View careers
+                  </Link>
+                </div>
+                  </div>
+                </div>
+              </Card3D>
             </div>
           </div>
         </Container>
       </section>
 
       <section id="platforms" className="scroll-mt-28">
-        <Container className="py-14 sm:py-18">
-          <header className="max-w-3xl">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Platforms</h2>
-            <p className="mt-4 text-base leading-7 text-muted-foreground">
-              AIXAU is the parent company for a family of specialized platforms. Products may be
-              marked as coming soon while we onboard partners and pilots.
-            </p>
-          </header>
-
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {platformList.slice(0, 6).map((p) => (
-              <div key={p._id} className="rounded-2xl border border-border/70 bg-card p-6">
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-base font-semibold tracking-tight">{p.name}</h3>
-                  {p.comingSoon ? (
-                    <span className="rounded-full border border-border/70 bg-background px-3 py-1 text-xs text-muted-foreground">
-                      Coming soon
-                    </span>
-                  ) : null}
-                </div>
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                  {p.shortDescription ||
-                    "A focused platform designed for secure, scalable deployment in real-world environments."}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8">
-            <Link
-              href="/platforms"
-              className="inline-flex h-11 items-center justify-center rounded-full border border-border/70 bg-card px-5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
-            >
-              Explore all platforms
-            </Link>
-          </div>
-        </Container>
+        <StickyPlatformShowcase platforms={platformList} />
       </section>
 
       <section id="usecases" className="border-y border-border/60 bg-background scroll-mt-28">
         <Container className="py-14 sm:py-18">
-          <header className="max-w-3xl">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Use cases</h2>
-            <p className="mt-4 text-base leading-7 text-muted-foreground">
-              We collaborate with teams to ship deployable autonomy—starting from clear outcomes,
-              then engineering the safest path to production.
-            </p>
-          </header>
+          <ScrollReveal direction="right">
+            <header className="max-w-3xl">
+              <h2 className="bg-gradient-to-b from-foreground to-accent/80 bg-clip-text text-2xl font-semibold tracking-tight text-transparent sm:text-3xl">
+                Use cases
+              </h2>
+              <p className="mt-4 text-base leading-7 text-muted-foreground">
+                We collaborate with teams to ship deployable autonomy—starting from clear outcomes,
+                then engineering the safest path to production.
+              </p>
+            </header>
+          </ScrollReveal>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {useCases.map((c) => (
-              <div key={c.title} className="rounded-2xl border border-border/70 bg-card p-6">
-                <h3 className="text-base font-semibold tracking-tight">{c.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">{c.desc}</p>
+              <div key={c.title} className="[perspective:1000px]">
+                <Card3D intensity={10} className="h-full">
+                  <div className="group relative h-full overflow-hidden rounded-2xl border border-border/70 bg-card p-6 transition-all hover:border-accent/30 aixau-shadow-premium hover:aixau-shadow-premium-hover aixau-rim-light aixau-ambient-glow">
+                <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100">
+                  <div className="absolute -inset-[1px] rounded-2xl bg-gradient-to-r from-accent/20 via-accent-2/20 to-accent/20 blur-sm" />
+                  <div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-accent/10 blur-2xl" />
+                  <div className="absolute -right-10 -bottom-10 h-40 w-40 rounded-full bg-accent-2/10 blur-2xl" />
+                </div>
+                    <div className="relative">
+                      <h3 className="text-base font-semibold tracking-tight">{c.title}</h3>
+                      <p className="mt-3 text-sm leading-6 text-muted-foreground">{c.desc}</p>
+                    </div>
+                  </div>
+                </Card3D>
               </div>
             ))}
           </div>
@@ -259,55 +219,81 @@ export default async function Home() {
       <section id="research" className="scroll-mt-28">
         <Container className="py-14 sm:py-18">
           <div className="grid gap-4 lg:grid-cols-3">
-            <div className="rounded-2xl border border-border/70 bg-card p-6 lg:col-span-2">
-              <div className="text-xs tracking-wide text-muted-foreground">Research & roadmap</div>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-                Turning research into deployable systems
-              </h2>
-              <p className="mt-4 text-base leading-7 text-muted-foreground">
-                We invest in practical research, safety, observability, and deployment patterns—so
-                partners can go from prototype to production with confidence.
-              </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <Link
-                  href="/research"
-                  className="inline-flex h-11 items-center justify-center rounded-full bg-gradient-to-r from-accent/20 to-accent-2/20 px-5 text-sm font-medium text-foreground ring-1 ring-accent/30 transition-all hover:from-accent/30 hover:to-accent-2/30 hover:ring-accent/50"
-                >
-                  Research & innovation
-                </Link>
-                <Link
-                  href="/investors"
-                  className="inline-flex h-11 items-center justify-center rounded-full border border-border/70 bg-card px-5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
-                >
-                  Investor overview
-                </Link>
-              </div>
-            </div>
+            <ScrollReveal direction="left" className="lg:col-span-2 [perspective:1000px]">
+              <Card3D intensity={8} className="h-full">
+                <div className="group relative h-full overflow-hidden rounded-2xl border border-border/70 bg-card p-6 transition-all hover:border-accent/30 aixau-shadow-premium hover:aixau-shadow-premium-hover aixau-rim-light aixau-ambient-glow">
+                  <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100">
+                    <div className="absolute -inset-[1px] rounded-2xl bg-gradient-to-r from-accent/20 via-accent-2/20 to-accent/20 blur-sm" />
+                    <div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-accent/10 blur-2xl" />
+                    <div className="absolute -right-10 -bottom-10 h-40 w-40 rounded-full bg-accent-2/10 blur-2xl" />
+                  </div>
+                  <div className="relative">
+                <div className="text-xs tracking-wide text-muted-foreground">Research & roadmap</div>
+                <h2 className="mt-2 bg-gradient-to-b from-foreground to-accent/80 bg-clip-text text-2xl font-semibold tracking-tight text-transparent sm:text-3xl">
+                  Turning research into deployable systems
+                </h2>
+                <p className="mt-4 text-base leading-7 text-muted-foreground">
+                  We invest in practical research, safety, observability, and deployment patterns—so
+                  partners can go from prototype to production with confidence.
+                </p>
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                  <Link
+                    href="/research"
+                    className="inline-flex h-11 items-center justify-center rounded-full bg-gradient-to-r from-accent/20 to-accent-2/20 px-5 text-sm font-medium text-foreground ring-1 ring-accent/30 transition-all hover:from-accent/30 hover:to-accent-2/30 hover:ring-accent/50"
+                  >
+                    Research & innovation
+                  </Link>
+                  <Link
+                    href="/investors"
+                    className="inline-flex h-11 items-center justify-center rounded-full border border-border/70 bg-card px-5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                  >
+                    Investor overview
+                  </Link>
+                </div>
+                  </div>
+                </div>
+              </Card3D>
+            </ScrollReveal>
 
-            <div className="rounded-2xl border border-border/70 bg-card p-6">
-              <div className="text-xs tracking-wide text-muted-foreground">We’re hiring</div>
-              <h3 className="mt-2 text-lg font-semibold tracking-tight">Join a high-agency team</h3>
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                Engineers, researchers, and builders who care about real-world reliability.
-              </p>
-              <div className="mt-5">
-                <Link className="text-sm text-foreground underline underline-offset-4" href="/careers">
-                  View careers
-                </Link>
-              </div>
-            </div>
+            <ScrollReveal direction="right" className="[perspective:1000px]">
+              <Card3D intensity={8} className="h-full">
+                <div className="group relative h-full overflow-hidden rounded-2xl border border-border/70 bg-card p-6 transition-all hover:border-accent/30 aixau-shadow-premium hover:aixau-shadow-premium-hover aixau-rim-light aixau-ambient-glow">
+                  <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100">
+                    <div className="absolute -inset-[1px] rounded-2xl bg-gradient-to-r from-accent/20 via-accent-2/20 to-accent/20 blur-sm" />
+                    <div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-accent/10 blur-2xl" />
+                    <div className="absolute -right-10 -bottom-10 h-40 w-40 rounded-full bg-accent-2/10 blur-2xl" />
+                  </div>
+                  <div className="relative">
+                    <div className="text-xs tracking-wide text-muted-foreground">We're hiring</div>
+                    <h3 className="mt-2 text-lg font-semibold tracking-tight">Join a high-agency team</h3>
+                    <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                      Engineers, researchers, and builders who care about real-world reliability.
+                    </p>
+                    <div className="mt-5">
+                      <Link className="text-sm text-foreground underline underline-offset-4" href="/careers">
+                        View careers
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </Card3D>
+            </ScrollReveal>
           </div>
         </Container>
       </section>
 
       <section id="updates" className="border-y border-border/60 bg-background scroll-mt-28">
         <Container className="py-14 sm:py-18">
-          <header className="max-w-3xl">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Latest updates</h2>
-            <p className="mt-4 text-base leading-7 text-muted-foreground">
-              Research, product development, and perspectives on autonomous systems.
-            </p>
-          </header>
+          <ScrollReveal direction="center">
+            <header className="max-w-3xl">
+              <h2 className="bg-gradient-to-b from-foreground to-accent/80 bg-clip-text text-2xl font-semibold tracking-tight text-transparent sm:text-3xl">
+                Latest updates
+              </h2>
+              <p className="mt-4 text-base leading-7 text-muted-foreground">
+                Research, product development, and perspectives on autonomous systems.
+              </p>
+            </header>
+          </ScrollReveal>
 
           <div className="mt-10 grid gap-4 lg:grid-cols-3">
             {latestPosts.length ? (
@@ -315,8 +301,14 @@ export default async function Home() {
                 <Link
                   key={p._id}
                   href={`/blog/${p.slug}`}
-                  className="group rounded-2xl border border-border/70 bg-card p-6 transition-colors hover:bg-muted"
+                  className="group relative overflow-hidden rounded-2xl border border-border/70 bg-card p-6 transition-all hover:border-accent/30 hover:bg-muted hover:shadow-[0_0_30px_-10px_rgba(110,243,255,0.4)]"
                 >
+                  <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100">
+                    <div className="absolute -inset-[1px] rounded-2xl bg-gradient-to-r from-accent/20 via-accent-2/20 to-accent/20 blur-sm" />
+                    <div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-accent/10 blur-2xl" />
+                  <div className="absolute -right-10 -bottom-10 h-40 w-40 rounded-full bg-accent-2/10 blur-2xl" />
+                  </div>
+                  <div className="relative">
                   {p.coverImage ? (
                     <div className="mb-5 overflow-hidden rounded-xl border border-border/70 bg-background">
                       <Image
@@ -324,6 +316,7 @@ export default async function Home() {
                         alt={p.title}
                         width={1200}
                         height={630}
+                        loading="lazy"
                         className="h-40 w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                       />
                     </div>
@@ -337,6 +330,7 @@ export default async function Home() {
                   {p.excerpt ? (
                     <p className="mt-3 text-sm leading-6 text-muted-foreground">{p.excerpt}</p>
                   ) : null}
+                  </div>
                 </Link>
               ))
             ) : (
@@ -356,6 +350,7 @@ export default async function Home() {
           </div>
         </Container>
       </section>
+      </main>
     </>
   );
 }
